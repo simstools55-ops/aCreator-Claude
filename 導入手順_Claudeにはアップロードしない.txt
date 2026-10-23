@@ -1,0 +1,2 @@
+SIMS aCreator v2.0.3
+Instructionsをプロジェクト指示へ貼り付け、コンテキスト7ファイルをアップロードしてください。ZIP自体とこのTXTはClaudeにアップロードしません。
