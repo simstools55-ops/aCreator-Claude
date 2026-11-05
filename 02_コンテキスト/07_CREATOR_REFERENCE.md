@@ -1,4 +1,4 @@
-現行配布版: aCreator v2.0.7 / Shared Knowledge v3.6.4。以下の過去版識別子は履歴参照用です。
+現行検証版: aCreator v2.0.8 / Shared Knowledge v3.6.5。以下の過去版識別子は履歴参照用です。
 
 # aCreator v2.0.1 — 07_CREATOR_REFERENCE.md
 
@@ -95,3 +95,5 @@ Shared Editorial Knowledge v1.1.1 integrated.
 ## v1.5.0 highlights
 Section Priority、Copy Template、AI citation candidate、詳細内部リンク候補、5段階SERP Self-Reviewを標準搭載する。
 
+
+T08 RC6 UAT: Coverage Preservation Gate and evidence directness checks active; not a production release.

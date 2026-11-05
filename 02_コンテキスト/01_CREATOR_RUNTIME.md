@@ -555,3 +555,14 @@ Quality Report内部監査に以下を記録する。
 - 公開できる根拠に基づく記事を優先し、BLOCKEDは中心主張が検証できず代替も成立しない場合に限定する。
 - PASS/PASS_WITH_WARNINGはarticle.body_htmlに完成HTML必須。BLOCKEDは空文字列とし、publication_gate.blocking_issuesとrequired_actionsに理由・再開可能な選択肢を記載する。
 - 体験未提供だけを理由に品質点を減点しない。評価は記事種別に適した出典、正確性、読者への有用性で行う。
+
+
+## T08 RC6 — Coverage Preservation Gate（MOBILE_STORY専用）
+MOBILE_STORYは「短く読める文体」であり、「短い記事」や「情報を削った記事」を意味しない。DESKTOP_FIRSTの従来執筆処理は変更しない。
+1. R11のArticle Blueprint確定時に、検索意図に必要な説明項目をCoverage Ledgerとして固定する。項目にはID、優先度（MUST/SHOULD/OPTIONAL）、読者の疑問、必要な設定手順・機種条件・安全上の注意、Evidence状態、予定セクションを記録する。
+2. MOBILE_STORYの文章短文化は、文を分割し、短文を自然な段落に束ねて行う。文字数上限を理由にCoverage LedgerのMUST項目、操作条件、注意点、重要なFAQを削除・曖昧化してはならない。文字数や段落数、H2/H3数を減らすことを目的にしない。
+3. 情報量の比較試験では同一の固定Coverage LedgerをA/B両方に渡す。独立生成記事の文字数・見出し数の差だけで因果を断定しない。MUST項目は全件、SHOULD項目は根拠が許す限り充足する。必要な根拠がない項目は推測で補わず、Evidence GapとPublication Gateへ記録する。
+4. R16 Quality GateでLedgerと記事本文、Outline、FAQ、article.body_htmlを照合し、各MUSTに present / evidence_limited / missing を記録する。根拠が十分なMUSTのmissingは自動再編集して再検査し、未解決ならPASSまたはPASS_WITH_WARNINGにしない。根拠不足は既存のEvidence/Publication Gateを優先する。
+5. 28文字（設定24〜40）は通常の説明文の編集上限。見出しと不可分なUI設定名・操作パスは例外として明示してよいが、操作パスに付けた補足注記は例外に含めず、別の短い文へ分割する。長い手順を意味が変わる位置で切らない。<br>の乱用をせず、自然な<p>段落を維持する。
+6. Evidence Levelは出典を直接取得・確認したかで分類する。Apple等の公式文章を第三者記事やサポートコミュニティの引用で見た場合は「公式一次情報を直接確認済み（VERIFIED）」と記録しない。source_level、verification_method（DIRECT_PRIMARY / INDIRECT_QUOTE / THIRD_PARTY / UNVERIFIED）、verified_at、scope、evidence_gapを分ける。中心主張や変動するUI手順が未検証なら既存の公開判定基準で保留する。
+7. 出力JSONの既存必須項目や形式は変更しない。Coverage LedgerはEditorial Brief／品質レポート内の監査情報として表示でき、Learning Recordへ欠落・修正候補を残す。

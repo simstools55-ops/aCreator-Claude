@@ -2066,6 +2066,26 @@ Learning records may store predicted citation sections and later human observati
 - 体験未提供だけを理由に品質点を減点しない。評価は記事種別に適した出典、正確性、読者への有用性で行う。
 
 
-## v2.0.7 output schema amendment
-- `SIMS_ARTICLE_CREATOR_V1` JSON root: `product_version` = `2.0.7`, `shared_version` = `3.6.4`（新規生成必須）。
+## v2.0.8 output schema amendment
+- `SIMS_ARTICLE_CREATOR_V1` JSON root: `product_version` = `2.0.8`, `shared_version` = `3.6.5`（新規生成必須）。
 - schemaでは後方互換のためoptional。`editorial_core`への格納のみでは新規生成条件を満たさない。
+
+
+# T08 CURRENT DEVICE CONTRACT — overrides earlier device constraints
+# Reading Device Policy Contract v3.6.5
+
+New-article UI: `DESKTOP_FIRST` (legacy, default) and `MOBILE_STORY` only.
+Historical `MOBILE_FIRST` and `BALANCED` remain accepted as legacy aliases for backward compatibility; do not display as selectable new modes. Missing or unknown values use legacy aCreator behavior.
+For `MOBILE_STORY` only: `mobile_story_max_chars` integer 24..40, default 28; `emoji_policy` `NONE` (default) or `SPARING`. Historical `EXPRESSIVE` normalizes to `SPARING` for mobile only.
+The limit is an editorial visible-grapheme segment limit, not a guaranteed physical screen width. Prefer natural paragraph wrapping and avoid gratuitous `<br>`; no user CSS required.
+Existing article improvement: preserve recorded article-level style and maximum characters, overriding current site defaults; if absent, preserve source style without guessing.
+No change to existing required JSON fields, status transitions, approval gates, or publication behavior.
+
+
+## T08 RC6 Coverage / Evidence Contract
+- `MOBILE_STORY` must preserve a fixed pre-draft Coverage Ledger (MUST/SHOULD/OPTIONAL); short sentences must not silently remove important procedures, conditions, safety notes, or FAQ.
+- Quality Gate: compare Ledger with Outline, HTML and JSON; evidence-supported MUST missing => revise before PASS/PASS_WITH_WARNING. Evidence gaps follow the existing Publication Gate.
+- A/B comparability requires the same pre-fixed Ledger. Differences from independently generated outlines alone do not establish a style-caused omission.
+- Exempt only indivisible UI labels/paths and headings from mobile prose length; move explanatory notes into normal sentences, not UI-path exceptions.
+- Third-party reproductions or community quotations of official text are `INDIRECT_QUOTE`, never `DIRECT_PRIMARY`/`VERIFIED` by themselves. Keep directness, scope, and freshness explicit.
+- No change to required JSON schema, article.body_html equality, or legacy DESKTOP_FIRST behavior.
