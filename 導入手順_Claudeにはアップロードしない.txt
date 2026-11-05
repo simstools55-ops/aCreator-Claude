@@ -1,10 +1,1 @@
-SIMS aCreator v2.0.8 / Shared Knowledge v3.6.5 — T08 RC3（実生成検証用）
-
-これは検証候補であり正式配布版ではありません。既存の本番Claudeプロジェクトは置換しないでください。
-検証用の新規Claudeプロジェクトを用意し、01_プロジェクト指示/CLAUDE_PROJECT_INSTRUCTIONS.md の内容をProject Instructionsへ貼り付け、02_コンテキスト内の7ファイルをプロジェクトの知識としてアップロードします。
-ZIP本体とこの導入手順TXTはアップロードしません。
-同梱のT08試験依頼文を使用し、PC重視とスマホ特化の生成結果を比較してください。
-
-RC6: 旧8ファイルを全置換（Project Instructions 1＋Context 7）。RC5以前を混在させない。試験は新規会話で実施。
-
-T08 RC7: MOBILE_STORYの通常文の超過件数と例外件数を区別して報告します。公開判定は別途確認してください。
+aCreator v2.1.1：既存ClaudeプロジェクトのProject Instructionsとコンテキスト7ファイルをすべて置換してください。旧版との混在は禁止。ZIP自体と本ファイルはアップロードしません。実生成回帰試験は未実施です。
