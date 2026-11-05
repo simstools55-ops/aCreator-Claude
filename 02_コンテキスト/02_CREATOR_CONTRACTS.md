@@ -2064,3 +2064,8 @@ Learning records may store predicted citation sections and later human observati
 - 公開できる根拠に基づく記事を優先し、BLOCKEDは中心主張が検証できず代替も成立しない場合に限定する。
 - PASS/PASS_WITH_WARNINGはarticle.body_htmlに完成HTML必須。BLOCKEDは空文字列とし、publication_gate.blocking_issuesとrequired_actionsに理由・再開可能な選択肢を記載する。
 - 体験未提供だけを理由に品質点を減点しない。評価は記事種別に適した出典、正確性、読者への有用性で行う。
+
+
+## v2.0.7 output schema amendment
+- `SIMS_ARTICLE_CREATOR_V1` JSON root: `product_version` = `2.0.7`, `shared_version` = `3.6.4`（新規生成必須）。
+- schemaでは後方互換のためoptional。`editorial_core`への格納のみでは新規生成条件を満たさない。

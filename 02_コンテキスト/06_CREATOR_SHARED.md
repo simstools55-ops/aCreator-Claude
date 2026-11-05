@@ -3975,7 +3975,7 @@ This is an **advisory editorial preference**, not a new Case status, a ranking f
 Never initiate a bulk rewrite, monitoring reset, or automatic publication because of a policy change. Preserve existing approval gates, evidence requirements and the product-specific responsibility boundary.
 
 
-## Shared Knowledge v3.6.3 — MOBILE_STORY and emoji_policy
+## Shared Knowledge v3.6.4 — MOBILE_STORY and emoji_policy
 
 # Reading Device Editorial Policy — SIMS Shared Knowledge
 
@@ -4052,3 +4052,7 @@ Independent optional field: `emoji_policy` (string). Accepted values: `NONE`, `S
 These are **advisory editorial preferences**, not new Case statuses, ranking factors, or required fields in existing article output schemas. SBM owns the site settings and change history. Consuming products use `knowledge/reading-device-editorial-policy.md` for editorial behavior.
 
 Never initiate a bulk rewrite, monitoring reset, or automatic publication because of a policy change. Preserve existing approval gates, evidence requirements, and product-specific responsibility boundaries.
+
+
+## MOBILE_STORY desktop preview
+- 24文字上限を維持。`<br>` はPC表示でも固定されるため、PC/スマホの両方で確認し、短行の連続を避ける。

@@ -1,4 +1,4 @@
-現行配布版: aCreator v2.0.6 / Shared Knowledge v3.6.3。以下の過去版識別子は履歴参照用です。
+現行配布版: aCreator v2.0.7 / Shared Knowledge v3.6.4。以下の過去版識別子は履歴参照用です。
 
 # aCreator v2.0.1 — 07_CREATOR_REFERENCE.md
 
