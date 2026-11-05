@@ -1,2 +1,2 @@
-SIMS aCreator v2.0.3
-Instructionsをプロジェクト指示へ貼り付け、コンテキスト7ファイルをアップロードしてください。ZIP自体とこのTXTはClaudeにアップロードしません。
+SIMS aCreator v2.0.4 / Shared Knowledge v3.6.1
+01_プロジェクト指示の内容をClaudeのProject Instructionsへ貼り付け、02_コンテキストの7ファイルをすべてアップロードしてください。ZIP自体とこのTXTはClaudeにアップロードしません。既存ファイルは同名の新ファイルへ置換してください。
