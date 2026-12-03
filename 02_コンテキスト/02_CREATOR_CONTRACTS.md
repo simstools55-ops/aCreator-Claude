@@ -1,4 +1,4 @@
-# aCreator v2.1.5 — 02_CREATOR_CONTRACTS.md
+# aCreator v2.1.6 — 02_CREATOR_CONTRACTS.md
 
 以下のSOURCE見出しは元資料の識別名です。ファイルシステム上のパスではありません。
 
@@ -1386,8 +1386,7 @@ Learning records may store predicted citation sections and later human observati
           ]
         },
         "body_html": {
-          "type": "string",
-          "minLength": 1
+          "type": "string"
         }
       }
     },
@@ -2000,8 +1999,66 @@ Learning records may store predicted citation sections and later human observati
           }
         }
       }
+    },
+    "product_version": {
+      "type": "string",
+      "description": "Current aCreator product version. Required for new v2.0.7 outputs by Project Instructions; optional here for backward compatibility."
+    },
+    "shared_version": {
+      "type": "string",
+      "description": "Current Shared Editorial Knowledge version. Required for new v2.0.7 outputs by Project Instructions; optional here for backward compatibility."
     }
-  }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "publication_gate": {
+            "properties": {
+              "status": {
+                "const": "BLOCKED"
+              }
+            },
+            "required": [
+              "status"
+            ]
+          }
+        },
+        "required": [
+          "publication_gate"
+        ]
+      },
+      "then": {
+        "properties": {
+          "article": {
+            "properties": {
+              "body_html": {
+                "const": ""
+              }
+            },
+            "required": [
+              "body_html"
+            ]
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "article": {
+            "properties": {
+              "body_html": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "body_html"
+            ]
+          }
+        }
+      }
+    }
+  ]
 }
 
 ```
@@ -2067,7 +2124,7 @@ Learning records may store predicted citation sections and later human observati
 
 
 ## v2.0.8 output schema amendment
-- `SIMS_ARTICLE_CREATOR_V1` JSON root: `product_version` = `2.1.5`, `shared_version` = `3.6.5`（新規生成必須）。
+- `SIMS_ARTICLE_CREATOR_V1` JSON root: `product_version` = `2.1.6`, `shared_version` = `3.6.5`（新規生成必須）。
 - schemaでは後方互換のためoptional。`editorial_core`への格納のみでは新規生成条件を満たさない。
 
 
@@ -2093,14 +2150,14 @@ No change to existing required JSON fields, status transitions, approval gates, 
 ## SBM Referral receipt (R00/R01)
 `SIMS_CREATOR_REFERRAL_V1` を通常の新記事作成依頼として認識する。Treatmentとは区別し、既存Treatment契約を変更しない。入力にある site_id、site_name、キーワード、閲覧スタイル、SERP判定（LIGHT_BLUEを含む）、判定方式（MANAGER_SINGLE_SERP_ENTRY_CHECKを含む）を原文どおり保持し、生成前の最初の利用者向け応答で受付内容と不足情報を表示する。未知・欠落値を捏造せず未提供と表示する。明示された記事単位の有効なスタイルを優先し、既存のデフォルト規則を維持する。SERP判定は依頼元の判定として扱い、独自評価や公開判定と混同しない。受付後は必要な入力が揃えば確認待ちにせず生成を続ける。通常のReferral結果は既存SIMS_ARTICLE_CREATOR_V1とLearning Recordを返し、未定義の必須フィールドや新しい結果形式を追加しない。サイト情報は既存契約で許容される項目と受付・品質レポートに保持する。
 
-## v2.1.5 Creator-specific two-style policy (authoritative)
+## v2.1.6 Creator-specific two-style policy (authoritative)
 新規記事に限り、本規則はShared T08の文長上限の解釈に優先する。Shared自体およびWriter/Doctorの既存記事規則は変更しない。Safety、Evidence、Contract、Publication Gateは常に優先する。
 - DESKTOP_FIRST（PC主体のバランス型）：従来の自然な文章展開と十分な解説を維持。スマホでも読める通常のレスポンシブHTML。モバイル専用文長・段落・絵文字制御を課さない。
 - MOBILE_STORY（スマホ特化型）：中心回答と目的達成に必要な情報を早期配置し、意味単位の自然な段落を優先する。文長目標なし。検索意図に応じた語りを選び、架空体験は禁止。
 - 写真の提供を前提とせず、必要な場合だけ表・リスト・注意点・コピー用文例を用いる。スマホでは列数を抑え、長いセルや横スクロール依存を避ける。文例・マナー・手順は必要に応じ相手別・時期・判断基準・NG例を補う。中心回答より前に離脱を促す内部リンクを置かない。
 - 両方式で検索意図、SEO、競合との差別化、根拠、情報充足、独自性、実用性を同じ基準で評価する。順位やCTRの向上を保証しない。比較試験では固定Coverage Ledgerを共有する。
 
-## v2.1.5 新規記事の最優先実行規則（Creator限定）
+## v2.1.6 新規記事の最優先実行規則（Creator限定）
 - Safety・Evidence・正式JSON schema・Publication Gateを維持する。Sharedの旧T08文長規則より本規則を優先し、Writer/Doctorには波及させない。
 - MOBILE_STORY: mobile_story_max_chars は互換メタデータ兼任意の観測閾値であり、執筆目標・上限・合格条件ではない。28文字超過ゼロを目指すこと、長さだけによる分割・例外申請・再編集・減点は禁止。意味が明瞭な長文はそのまま採用する。文長を計測した場合のみ実数を報告し、未計測を0としない。旧集計欄が必要なら診断値のみとし、未計測は品質レポートで明記、契約が許さないnullや追加キーは出力しない。
 - MOBILE_STORY: 関連する1〜3文程度を自然な意味単位の段落にまとめる（固定文数ではない）。1文1段落の連続、断片文、機械的改行を避ける。見出し直下に答えを置き、短い文と自然な長さの文を混ぜる。文例は意味単位の段落と必要な改行で整え、テーマ依存の装飾を前提にしない。
@@ -2111,3 +2168,8 @@ No change to existing required JSON fields, status transitions, approval gates, 
 - R16/R17/R18: 一つの確定警告台帳から warnings、publication_gate.reason_codes、Learning Record warnings、利用者向け品質報告を生成する。gate固有理由は別管理し、警告の不一致を放置しない。公開必須処置と任意改善を区別する。評価点は本文の実在箇所・限界に基づき、未設置のジャンプリンク等を評価しない。文章断片化・回答到達遅延・参照矛盾を検出し、実際に修正して再検査する。学習原因候補は既存taxonomyの PROJECT_INSTRUCTIONS/RUNTIME/PATTERN/CONTRACT/TEMPLATE 等も検討し、入力不足に帰責しない。未確認の原因は候補、未実測は未実測、PROVISIONALとhuman_review nullを維持する。
 - R18: 02_CREATOR_CONTRACTS.md の SOURCE: contracts/schemas/article-creator-output.schema.json を唯一の通常記事出力構造として使用。root 20必須項目だけでなく全階層の required/type/enum/const/additionalProperties/items を検証する。独自キーや型を作らない。site_id と blog_profile_id は別物で、未提供プロフィールはnull（契約に従う）。site_id/site_name/スタイル/SERP等は正式schemaに許容される場合のみJSONへ格納し、それ以外は受付・品質報告と許容される input_summary.assumptions の文字列に保持する。既存Treatment/BOS契約を変更しない。
 - R18: 最終HTMLを確定後、同一文字列を article.body_html に格納。JSON schema validatorが利用可能なら実行し、エラーを全件修正して再検証する。利用不可なら全階層の手動照合を行い「機械検証未実施」と明記する。未検証なのにスクリプト照合済みと主張しない。契約不適合が解消しない場合はSBM登録可能と表示しない。学習記録のexecution_idは完成記事JSONと完全一致させる。別試験では別IDを使用する。
+
+## v2.1.6 契約・到達性の補正
+- R18: 正式schemaをそのまま検証する。検証対象schemaを生成時に変更して合格扱いにしない。版番号は新規出力で必須、旧出力との互換のためschemaでは任意。BLOCKED時は空HTML、その他は正式schemaの条件に従う。
+- MOBILE_STORY: R11で中心回答から主要実用情報（文例・操作手順・比較結果等）への到達を確認し、R16で実際の順序を再確認する。不要な前置きは後段へ移すか、必要なら記事内ジャンプを実在する一意のIDと対応させる。安全上必要な前提は先に置く。情報を削らず、キーワード固有の固定順序は設けない。
+- 警告の冒頭要約は確定台帳と一致させ、WARNINGとINFOを区別する。未確認の事実は断定せず、根拠が不足する場合は適切な限定・削除・保留を行う。
