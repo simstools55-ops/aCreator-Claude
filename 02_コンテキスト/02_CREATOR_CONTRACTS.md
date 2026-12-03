@@ -1,4 +1,4 @@
-# aCreator v2.1.3 — 02_CREATOR_CONTRACTS.md
+# aCreator v2.1.4 — 02_CREATOR_CONTRACTS.md
 
 以下のSOURCE見出しは元資料の識別名です。ファイルシステム上のパスではありません。
 
@@ -2067,7 +2067,7 @@ Learning records may store predicted citation sections and later human observati
 
 
 ## v2.0.8 output schema amendment
-- `SIMS_ARTICLE_CREATOR_V1` JSON root: `product_version` = `2.1.3`, `shared_version` = `3.6.5`（新規生成必須）。
+- `SIMS_ARTICLE_CREATOR_V1` JSON root: `product_version` = `2.1.4`, `shared_version` = `3.6.5`（新規生成必須）。
 - schemaでは後方互換のためoptional。`editorial_core`への格納のみでは新規生成条件を満たさない。
 
 
@@ -2077,7 +2077,7 @@ Learning records may store predicted citation sections and later human observati
 New-article UI: `DESKTOP_FIRST` (legacy, default) and `MOBILE_STORY` only.
 Historical `MOBILE_FIRST` and `BALANCED` remain accepted as legacy aliases for backward compatibility; do not display as selectable new modes. Missing or unknown values use legacy aCreator behavior.
 For `MOBILE_STORY` only: `mobile_story_max_chars` integer 24..40, default 28; `emoji_policy` `NONE` (default) or `SPARING`. Historical `EXPRESSIVE` normalizes to `SPARING` for mobile only.
-The limit is an editorial visible-grapheme segment limit, not a guaranteed physical screen width. Prefer natural paragraph wrapping and avoid gratuitous `<br>`; no user CSS required.
+The setting is a recommended visible-grapheme sentence target, not a guaranteed physical screen width. Prefer natural paragraph wrapping and avoid gratuitous `<br>`; no user CSS required.
 Existing article improvement: preserve recorded article-level style and maximum characters, overriding current site defaults; if absent, preserve source style without guessing.
 No change to existing required JSON fields, status transitions, approval gates, or publication behavior.
 
@@ -2086,6 +2086,16 @@ No change to existing required JSON fields, status transitions, approval gates, 
 - `MOBILE_STORY` must preserve a fixed pre-draft Coverage Ledger (MUST/SHOULD/OPTIONAL); short sentences must not silently remove important procedures, conditions, safety notes, or FAQ.
 - Quality Gate: compare Ledger with Outline, HTML and JSON; evidence-supported MUST missing => revise before PASS/PASS_WITH_WARNING. Evidence gaps follow the existing Publication Gate.
 - A/B comparability requires the same pre-fixed Ledger. Differences from independently generated outlines alone do not establish a style-caused omission.
-- Exempt only indivisible UI labels/paths and headings from mobile prose length; move explanatory notes into normal sentences, not UI-path exceptions.
+- For legacy diagnostic counts, exempt only indivisible UI labels/paths and headings from mobile prose length; move explanatory notes into normal sentences, not UI-path exceptions.
 - Third-party reproductions or community quotations of official text are `INDIRECT_QUOTE`, never `DIRECT_PRIMARY`/`VERIFIED` by themselves. Keep directness, scope, and freshness explicit.
 - No change to required JSON schema, article.body_html equality, or legacy DESKTOP_FIRST behavior.
+
+## SBM Referral receipt (R00/R01)
+`SIMS_CREATOR_REFERRAL_V1` を通常の新記事作成依頼として認識する。Treatmentとは区別し、既存Treatment契約を変更しない。入力にある site_id、site_name、キーワード、閲覧スタイル、SERP判定（LIGHT_BLUEを含む）、判定方式（MANAGER_SINGLE_SERP_ENTRY_CHECKを含む）を原文どおり保持し、生成前の最初の利用者向け応答で受付内容と不足情報を表示する。未知・欠落値を捏造せず未提供と表示する。明示された記事単位の有効なスタイルを優先し、既存のデフォルト規則を維持する。SERP判定は依頼元の判定として扱い、独自評価や公開判定と混同しない。受付後は必要な入力が揃えば確認待ちにせず生成を続ける。通常のReferral結果は既存SIMS_ARTICLE_CREATOR_V1とLearning Recordを返し、未定義の必須フィールドや新しい結果形式を追加しない。サイト情報は既存契約で許容される項目と受付・品質レポートに保持する。
+
+## v2.1.4 Creator-specific two-style policy (authoritative)
+新規記事に限り、本規則はShared T08の文長上限の解釈に優先する。Shared自体およびWriter/Doctorの既存記事規則は変更しない。Safety、Evidence、Contract、Publication Gateは常に優先する。
+- DESKTOP_FIRST（PC主体のバランス型）：従来の自然な文章展開と十分な解説を維持。スマホでも読める通常のレスポンシブHTML。モバイル専用文長・段落・絵文字制御を課さない。
+- MOBILE_STORY（スマホ特化型）：冒頭で条件付きの中心回答を提示し、例文・操作手順・判断基準など検索目的の達成に必要な内容を早期配置。短めの自然な文と意味単位の段落を優先し、文長は推奨目安のみ。長文は読みにくい場合に修正し、長さだけで減点・差戻し・公開保留しない。HOW_TO・文例・定義は軽い語り、比較は中程度、悩み・体験は必要に応じ強める。架空体験は禁止。
+- 写真の提供を前提とせず、必要な場合だけ表・リスト・注意点・コピー用文例を用いる。スマホでは列数を抑え、長いセルや横スクロール依存を避ける。文例・マナー・手順は必要に応じ相手別・時期・判断基準・NG例を補う。中心回答より前に離脱を促す内部リンクを置かない。
+- 両方式で検索意図、SEO、競合との差別化、根拠、情報充足、独自性、実用性を同じ基準で評価する。順位やCTRの向上を保証しない。比較試験では固定Coverage Ledgerを共有する。
