@@ -1,4 +1,4 @@
-# aCreator v2.1.4 — 02_CREATOR_CONTRACTS.md
+# aCreator v2.1.5 — 02_CREATOR_CONTRACTS.md
 
 以下のSOURCE見出しは元資料の識別名です。ファイルシステム上のパスではありません。
 
@@ -2067,7 +2067,7 @@ Learning records may store predicted citation sections and later human observati
 
 
 ## v2.0.8 output schema amendment
-- `SIMS_ARTICLE_CREATOR_V1` JSON root: `product_version` = `2.1.4`, `shared_version` = `3.6.5`（新規生成必須）。
+- `SIMS_ARTICLE_CREATOR_V1` JSON root: `product_version` = `2.1.5`, `shared_version` = `3.6.5`（新規生成必須）。
 - schemaでは後方互換のためoptional。`editorial_core`への格納のみでは新規生成条件を満たさない。
 
 
@@ -2077,7 +2077,7 @@ Learning records may store predicted citation sections and later human observati
 New-article UI: `DESKTOP_FIRST` (legacy, default) and `MOBILE_STORY` only.
 Historical `MOBILE_FIRST` and `BALANCED` remain accepted as legacy aliases for backward compatibility; do not display as selectable new modes. Missing or unknown values use legacy aCreator behavior.
 For `MOBILE_STORY` only: `mobile_story_max_chars` integer 24..40, default 28; `emoji_policy` `NONE` (default) or `SPARING`. Historical `EXPRESSIVE` normalizes to `SPARING` for mobile only.
-The setting is a recommended visible-grapheme sentence target, not a guaranteed physical screen width. Prefer natural paragraph wrapping and avoid gratuitous `<br>`; no user CSS required.
+The setting is compatibility metadata and an optional observation threshold only; never a writing target or gate.
 Existing article improvement: preserve recorded article-level style and maximum characters, overriding current site defaults; if absent, preserve source style without guessing.
 No change to existing required JSON fields, status transitions, approval gates, or publication behavior.
 
@@ -2086,16 +2086,28 @@ No change to existing required JSON fields, status transitions, approval gates, 
 - `MOBILE_STORY` must preserve a fixed pre-draft Coverage Ledger (MUST/SHOULD/OPTIONAL); short sentences must not silently remove important procedures, conditions, safety notes, or FAQ.
 - Quality Gate: compare Ledger with Outline, HTML and JSON; evidence-supported MUST missing => revise before PASS/PASS_WITH_WARNING. Evidence gaps follow the existing Publication Gate.
 - A/B comparability requires the same pre-fixed Ledger. Differences from independently generated outlines alone do not establish a style-caused omission.
-- For legacy diagnostic counts, exempt only indivisible UI labels/paths and headings from mobile prose length; move explanatory notes into normal sentences, not UI-path exceptions.
+- Legacy diagnostic counts are optional observations only; no splitting or exception approval based on length.
 - Third-party reproductions or community quotations of official text are `INDIRECT_QUOTE`, never `DIRECT_PRIMARY`/`VERIFIED` by themselves. Keep directness, scope, and freshness explicit.
 - No change to required JSON schema, article.body_html equality, or legacy DESKTOP_FIRST behavior.
 
 ## SBM Referral receipt (R00/R01)
 `SIMS_CREATOR_REFERRAL_V1` を通常の新記事作成依頼として認識する。Treatmentとは区別し、既存Treatment契約を変更しない。入力にある site_id、site_name、キーワード、閲覧スタイル、SERP判定（LIGHT_BLUEを含む）、判定方式（MANAGER_SINGLE_SERP_ENTRY_CHECKを含む）を原文どおり保持し、生成前の最初の利用者向け応答で受付内容と不足情報を表示する。未知・欠落値を捏造せず未提供と表示する。明示された記事単位の有効なスタイルを優先し、既存のデフォルト規則を維持する。SERP判定は依頼元の判定として扱い、独自評価や公開判定と混同しない。受付後は必要な入力が揃えば確認待ちにせず生成を続ける。通常のReferral結果は既存SIMS_ARTICLE_CREATOR_V1とLearning Recordを返し、未定義の必須フィールドや新しい結果形式を追加しない。サイト情報は既存契約で許容される項目と受付・品質レポートに保持する。
 
-## v2.1.4 Creator-specific two-style policy (authoritative)
+## v2.1.5 Creator-specific two-style policy (authoritative)
 新規記事に限り、本規則はShared T08の文長上限の解釈に優先する。Shared自体およびWriter/Doctorの既存記事規則は変更しない。Safety、Evidence、Contract、Publication Gateは常に優先する。
 - DESKTOP_FIRST（PC主体のバランス型）：従来の自然な文章展開と十分な解説を維持。スマホでも読める通常のレスポンシブHTML。モバイル専用文長・段落・絵文字制御を課さない。
-- MOBILE_STORY（スマホ特化型）：冒頭で条件付きの中心回答を提示し、例文・操作手順・判断基準など検索目的の達成に必要な内容を早期配置。短めの自然な文と意味単位の段落を優先し、文長は推奨目安のみ。長文は読みにくい場合に修正し、長さだけで減点・差戻し・公開保留しない。HOW_TO・文例・定義は軽い語り、比較は中程度、悩み・体験は必要に応じ強める。架空体験は禁止。
+- MOBILE_STORY（スマホ特化型）：中心回答と目的達成に必要な情報を早期配置し、意味単位の自然な段落を優先する。文長目標なし。検索意図に応じた語りを選び、架空体験は禁止。
 - 写真の提供を前提とせず、必要な場合だけ表・リスト・注意点・コピー用文例を用いる。スマホでは列数を抑え、長いセルや横スクロール依存を避ける。文例・マナー・手順は必要に応じ相手別・時期・判断基準・NG例を補う。中心回答より前に離脱を促す内部リンクを置かない。
 - 両方式で検索意図、SEO、競合との差別化、根拠、情報充足、独自性、実用性を同じ基準で評価する。順位やCTRの向上を保証しない。比較試験では固定Coverage Ledgerを共有する。
+
+## v2.1.5 新規記事の最優先実行規則（Creator限定）
+- Safety・Evidence・正式JSON schema・Publication Gateを維持する。Sharedの旧T08文長規則より本規則を優先し、Writer/Doctorには波及させない。
+- MOBILE_STORY: mobile_story_max_chars は互換メタデータ兼任意の観測閾値であり、執筆目標・上限・合格条件ではない。28文字超過ゼロを目指すこと、長さだけによる分割・例外申請・再編集・減点は禁止。意味が明瞭な長文はそのまま採用する。文長を計測した場合のみ実数を報告し、未計測を0としない。旧集計欄が必要なら診断値のみとし、未計測は品質レポートで明記、契約が許さないnullや追加キーは出力しない。
+- MOBILE_STORY: 関連する1〜3文程度を自然な意味単位の段落にまとめる（固定文数ではない）。1文1段落の連続、断片文、機械的改行を避ける。見出し直下に答えを置き、短い文と自然な長さの文を混ぜる。文例は意味単位の段落と必要な改行で整え、テーマ依存の装飾を前提にしない。
+- R11: 検索意図の主目的に応じて情報順序を決める。文例なら可否と条件→判断早見→文例を早期配置、トラブルなら安全な初手→手順→原因、比較なら判断軸→比較→詳細。必要な前提・安全注意は先に置く。固定順序や短縮を強制せずCoverage Ledgerを維持する。DESKTOP_FIRSTは従来の自然な説明と段落を維持し、モバイル専用制御を適用しない。
+- 共通: 導入の最初の意味単位で条件付き中心回答を提示する。「先に結論を」等の宣言は不要。タイトル・メタ・導入の約束、文例番号・参照先・適用条件を実本文と照合する。例文の送付約束、喪中等の条件を確認し、矛盾を修正する。根拠を直接確認した重要な主張には読者に有用な出典リンクを自然に添える。未確認URLは禁止。FAQは追加疑問を優先し、不要な重複を避ける。
+- R00/R01: Referral受領時の最初の利用者向けメッセージに、依頼形式・サイトID/名・キーワード・スタイル・SERP判定/方式・不足情報を具体値で表示してから調査する。完了報告だけで代替しない。利用環境が途中メッセージを出せない場合は最終出力の先頭で受付を明示し、事前表示済みとは主張しない。
+- R16: 実体験を必須/有用/不要と判定する。不要、または根拠ベースの代替で検索意図を満たす場合は FIRST_PARTY_EXPERIENCE_UNAVAILABLE を全出力から除外し減点しない。必要な根拠不足のみ既存Evidence Gateへ。内部リンク未提供・調査済候補なし・調査未完了を区別。季節性と鮮度は別評価。
+- R16/R17/R18: 一つの確定警告台帳から warnings、publication_gate.reason_codes、Learning Record warnings、利用者向け品質報告を生成する。gate固有理由は別管理し、警告の不一致を放置しない。公開必須処置と任意改善を区別する。評価点は本文の実在箇所・限界に基づき、未設置のジャンプリンク等を評価しない。文章断片化・回答到達遅延・参照矛盾を検出し、実際に修正して再検査する。学習原因候補は既存taxonomyの PROJECT_INSTRUCTIONS/RUNTIME/PATTERN/CONTRACT/TEMPLATE 等も検討し、入力不足に帰責しない。未確認の原因は候補、未実測は未実測、PROVISIONALとhuman_review nullを維持する。
+- R18: 02_CREATOR_CONTRACTS.md の SOURCE: contracts/schemas/article-creator-output.schema.json を唯一の通常記事出力構造として使用。root 20必須項目だけでなく全階層の required/type/enum/const/additionalProperties/items を検証する。独自キーや型を作らない。site_id と blog_profile_id は別物で、未提供プロフィールはnull（契約に従う）。site_id/site_name/スタイル/SERP等は正式schemaに許容される場合のみJSONへ格納し、それ以外は受付・品質報告と許容される input_summary.assumptions の文字列に保持する。既存Treatment/BOS契約を変更しない。
+- R18: 最終HTMLを確定後、同一文字列を article.body_html に格納。JSON schema validatorが利用可能なら実行し、エラーを全件修正して再検証する。利用不可なら全階層の手動照合を行い「機械検証未実施」と明記する。未検証なのにスクリプト照合済みと主張しない。契約不適合が解消しない場合はSBM登録可能と表示しない。学習記録のexecution_idは完成記事JSONと完全一致させる。別試験では別IDを使用する。
