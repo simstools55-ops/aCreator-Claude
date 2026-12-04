@@ -1,4 +1,4 @@
-# aCreator v2.1.6 — 05_CREATOR_TEMPLATES.md
+# aCreator v2.1.7 — 05_CREATOR_TEMPLATES.md
 
 以下のSOURCE見出しは元資料の識別名です。ファイルシステム上のパスではありません。
 
@@ -51,7 +51,7 @@
     "published": null,
     "manual_edit_minutes": null,
     "edit_level": null,
-    "edited_components": [],
+    "edited_components": null,
     "dimension_scores": {
       "seo_quality": null,
       "blogger_voice": null,
@@ -60,8 +60,8 @@
       "monetization_quality": null,
       "publish_workability": null
     },
-    "reviewer_notes": "",
-    "citation_observations": []
+    "reviewer_notes": null,
+    "citation_observations": null
   },
   "diagnosis": {
     "confirmed_defects": [],
@@ -325,3 +325,33 @@ CTA方針：
 - R16/R17/R18: 一つの確定警告台帳から warnings、publication_gate.reason_codes、Learning Record warnings、利用者向け品質報告を生成する。gate固有理由は別管理し、警告の不一致を放置しない。公開必須処置と任意改善を区別する。評価点は本文の実在箇所・限界に基づき、未設置のジャンプリンク等を評価しない。文章断片化・回答到達遅延・参照矛盾を検出し、実際に修正して再検査する。学習原因候補は既存taxonomyの PROJECT_INSTRUCTIONS/RUNTIME/PATTERN/CONTRACT/TEMPLATE 等も検討し、入力不足に帰責しない。未確認の原因は候補、未実測は未実測、PROVISIONALとhuman_review nullを維持する。
 - R18: 02_CREATOR_CONTRACTS.md の SOURCE: contracts/schemas/article-creator-output.schema.json を唯一の通常記事出力構造として使用。root 20必須項目だけでなく全階層の required/type/enum/const/additionalProperties/items を検証する。独自キーや型を作らない。site_id と blog_profile_id は別物で、未提供プロフィールはnull（契約に従う）。site_id/site_name/スタイル/SERP等は正式schemaに許容される場合のみJSONへ格納し、それ以外は受付・品質報告と許容される input_summary.assumptions の文字列に保持する。既存Treatment/BOS契約を変更しない。
 - R18: 最終HTMLを確定後、同一文字列を article.body_html に格納。JSON schema validatorが利用可能なら実行し、エラーを全件修正して再検証する。利用不可なら全階層の手動照合を行い「機械検証未実施」と明記する。未検証なのにスクリプト照合済みと主張しない。契約不適合が解消しない場合はSBM登録可能と表示しない。学習記録のexecution_idは完成記事JSONと完全一致させる。別試験では別IDを使用する。
+
+## v2.1.7 共通品質・契約の優先規則（旧記述と矛盾する場合はこちらを適用）
+- R03/R11: 検索意図の中心成果をMUSTとする。おすすめ・購入比較では具体的候補と比較判断を中心成果に含め、SHOULDへ格下げして欠落を隠さない。単品レビュー等は例外。候補数は意図・根拠・比較可能性で決め、固定件数や水増しは禁止。比較が中心なのに候補不足なら追加調査、限定した企画への変更を明示し、中心意図未充足ならNEEDS_EVIDENCE/NEEDS_REVISION。タイトル変更だけで元の意図を満たした扱いにしない。
+- R10/R15: 根拠は主張単位で、原文確認、原文抽出（表の行列・単位・対象を照合）、要約/検索断片のみ、取得不能を区別する。要約のみをDIRECT_PRIMARY/VERIFIEDとしない。公式ページ取得失敗時は公式別ページ、説明書、研究報告、公式販売店、別の信頼できる資料を探索し、確認範囲を記録する。販売店は商品名・容量等の基本情報に限定して利用可能、効果・安全性は適切な一次根拠を要する。出典の対象、地域、時点、製品、条件、数値の分母・単位を本文と照合し、一般化しない。地域別料金は公式の対象地域表示を試し、未確認通貨換算を公式価格としない。出典リンクは実際に確認した該当資料へ、主張の近くに配置。取得不能・要約のみの重要主張は限定・削除・追加調査、中心回答に不可欠なら公開保留。
+- R16: タイトル・メタ・導入・見出しの約束（件数、手順、対象、比較軸、効果）を実際の本文と照合し、不一致は修正して再監査。推奨行動・手順・例外・FAQ・まとめの矛盾、危険な手順、根拠のない安全保証を検出。安全上必要な注意は該当操作やCTAより前にも提示。評価点は修正後の実物と残存欠陥に基づく。未実測の順位・CTR・表示は未実測とする。
+- R17: 中心意図・必須情報・重要根拠の不足はINFOへ格下げしない。INFOは公開品質に影響しない補足、WARNINGは公開可能だが実質的制約、公開必須処置は適切な保留判定とする。警告台帳から報告・JSON・学習記録を同期。公開可能性と収益導線完成を区別する。広告URL未提供だけで公開を阻害しないが収益導線未完成を明示。CTAは確認済み公式情報への説明的リンクと差し替え用HTMLコメントを使用可。架空URL・購入ボタンの誤認・未確認広告リンクは禁止。PR表記は実際の広告関係と公開時の状態に合わせる。
+- R18: 通常記事の正式独立ファイル article-creator-output.schema.json と article-learning-record.schema.json を変更せず使用する。利用できなければ手動照合と明記し、手書き再構成schemaによる検証を正式機械検証と呼ばない。実行ステージは下記の正規名称（R00〜R18、R16.5）を実行済みのものだけ順に記録し、架空のステージ名や未実行の完了を作らない。Treatment契約は従来通り。
+- Learning Record新規出力は1.2.0のみ。record_idはexecution_idを使用、article_context.main_keyword、system_evaluation.predicted_citation_sectionsを使用。未評価のhuman_reviewは全項目null（dimension_scoresは各値null）、citation_observationsはnull。原因は正式taxonomyのみ、詳細コードはrecommended_changes等の説明に記載。候補はOBSERVEを基本とし、人間承認なしに資産を変更しない。旧1.1.0記録は履歴として保持し、新規形式と混在させない。10件のCONFIRMED集計条件は維持。
+
+正規ステージ名称:
+- R00 Initialize
+- R01 Runtime Lock and Validate Input
+- R02 Understand Keyword
+- R03 Analyze Intent
+- R04 Define Reader Problem
+- R05 Select and Compose Pattern
+- R06 Monetization Router
+- R07 Load Blog and Author Profile
+- R08 Assess Risk and Sufficiency
+- R09 Build Editorial Brief
+- R10 Build Evidence Plan
+- R11 Design Structure and CTA
+- R12 Structure Gate
+- R13 Generate Draft with Editorial Voice
+- R14 Add Supporting Components and Affiliate Links
+- R15 Evidence Verification
+- R16 Quality Audit
+- R16.5 SERP Self-Review
+- R17 Publication Gate
+- R18 Publish Mode Output and JSON
